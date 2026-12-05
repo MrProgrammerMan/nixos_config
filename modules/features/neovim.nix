@@ -66,6 +66,7 @@
                     python.enable = true;
                     rust.enable = true;
                     zsh.enable = true;
+                    typst.enable = true;
                   };
 
                   lsp = {
@@ -115,6 +116,21 @@
                       pattern = ["nix"];
                       desc = "Nix: 2 spaces";
                       command = "setlocal expandtab tabstop=2 softtabstop=2 shiftwidth=2";
+                    }
+                    {
+                      event = ["CursorHold"];
+                      desc = "Show full (wrapped) diagnostic in a float";
+                      command = "lua vim.diagnostic.open_float(nil, { focus = false, scope = 'cursor' })";
+                    }
+                  ];
+
+                  keymaps = [
+                    {
+                      key = "<leader>d";
+                      mode = "n";
+                      action = "vim.diagnostic.open_float";
+                      lua = true;
+                      desc = "Show line diagnostics";
                     }
                   ];
                 };
